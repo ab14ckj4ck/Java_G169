@@ -1,0 +1,89 @@
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "at.tugraz.oop2";
+option java_generic_services = true;
+
+service RequestService{
+  rpc getAmenityById(AmenityByIdRequest) returns (AmenityByIdResponse);
+  rpc getAmenities(AmenitiesRequest) returns (AmenitiesResponse);
+  rpc getRoadById(RoadByIdRequest) returns (RoadByIdResponse);
+  rpc getRoads(RoadsRequest) returns (RoadsResponse);
+}
+
+message AmenityByIdRequest{
+  int64 id = 1;
+}
+
+message AmenityByIdResponse{
+  optional GRPCAmenity amenity = 1;
+  int64 statusCode = 2;
+  string errorMessage = 3;
+}
+
+message AmenitiesRequest{
+  string amenity = 1; //type of amenity
+  optional double bbox_tl_x = 2;
+  optional double bbox_tl_y = 3;
+  optional double bbox_br_x = 4;
+  optional double bbox_br_y = 5;
+  optional double point_x = 6;
+  optional double point_y = 7;
+  optional double point_d = 8;
+  optional GRPCPaging paging = 9;
+}
+
+message AmenitiesResponse{
+  repeated GRPCAmenity amenities = 1;
+  GRPCPaging paging = 2;
+}
+
+message RoadByIdRequest{
+  int64 id = 1;
+}
+
+message RoadByIdResponse{
+  optional GRPCRoad road = 1;
+  int64 statusCode = 2;
+  string errorMessage = 3;
+}
+
+message RoadsRequest{
+  double bbox_tl_x = 2;
+  double bbox_tl_y = 3;
+  double bbox_br_x = 4;
+  double bbox_br_y = 5;
+  optional GRPCPaging paging = 6;
+}
+
+message RoadsResponse{
+  repeated GRPCRoad roads = 1;
+  GRPCPaging paging = 2;
+}
+
+message GRPCAmenity{
+  string name = 1;
+  int64 id = 2;
+  GRPCGeometry geom = 3;
+  map<string, string> tags = 4;
+  string type = 5;
+}
+
+
+message GRPCPaging{
+  int32 take = 1;
+  int32 skip = 2;
+  optional int32 total = 3;
+}
+
+message GRPCRoad{
+  string name = 1;
+  int64 id = 2;
+  GRPCGeometry geom = 3;
+  map<string, string> tags = 4;
+  string type = 5;
+  repeated int64 child_ids = 6;
+}
+
+message GRPCGeometry {
+  string data = 1;
+}
